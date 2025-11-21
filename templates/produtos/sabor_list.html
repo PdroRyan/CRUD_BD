@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+
+{% block title %}Lista de Sabores - Sorveteria{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Lista de Sabores</h1>
+        <a href="{% url 'produtos:criar_sabor' %}" class="btn btn-success">
+            + Novo Sabor
+        </a>
+    </div>
+
+    <!-- Filtros -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <form method="get" class="row g-3">
+                <div class="col-md-6">
+                    <input type="text" name="search" class="form-control" placeholder="Buscar sabor..." value="{{ request.GET.search }}">
+                </div>
+                <div class="col-md-4">
+                    <button type="submit" class="btn btn-primary w-100">Filtrar</button>
+                </div>
+                <div class="col-md-2">
+                    <a href="{% url 'produtos:lista_sabores' %}" class="btn btn-outline-secondary w-100">Limpar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Tabela de Sabores -->
+    <div class="card">
+        <div class="card-body">
+            {% if sabores %}
+            <div class="table-responsive">
+                <table class="table table-striped table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Nome</th>
+                            <th>Descrição</th>
+                            <th>Cor</th>
+                            <th>Data de Criação</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for sabor in sabores %}
+                        <tr>
+                            <td>
+                                <strong>{{ sabor.nome }}</strong>
+                            </td>
+                            <td>{{ sabor.descricao|default:"-"|truncatewords:10 }}</td>
+                            <td>
+                                {% if sabor.cor %}
+                                <span class="badge color-badge" data-color="{{ sabor.cor }}">
+                                    {{ sabor.cor }}
+                                </span>
+                                {% else %}
+                                <span class="badge bg-secondary">Sem cor</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ sabor.data_criacao|date:"d/m/Y" }}</td>
+                            <td>
+                                <div class="btn-group btn-group-sm">
+                                    <a href="{% url 'produtos:editar_sabor' sabor.id %}" class="btn btn-warning" title="Editar">
+                                        ✏️ Editar
+                                    </a>
+                                    <a href="{% url 'produtos:deletar_sabor' sabor.id %}" class="btn btn-danger" title="Excluir">
+                                        🗑️ Excluir
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            {% else %}
+            <div class="text-center py-5">
+                <h4 class="text-muted">Nenhum sabor encontrado</h4>
+                <p class="text-muted">Comece cadastrando seu primeiro sabor!</p>
+                <a href="{% url 'produtos:criar_sabor' %}" class="btn btn-success">Cadastrar Primeiro Sabor</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<style>
+    .color-badge {
+        color: white !important;
+        padding: 0.35em 0.65em !important;
+        min-width: 60px !important;
+        display: inline-block !important;
+        border-radius: 50rem !important;
+    }
+</style>
+
+<script>
+    // Aplica as cores dinamicamente via JavaScript
+    document.addEventListener('DOMContentLoaded', function() {
+        const colorBadges = document.querySelectorAll('.color-badge');
+        colorBadges.forEach(function(badge) {
+            const color = badge.getAttribute('data-color');
+            if (color) {
+                badge.style.backgroundColor = color;
+            }
+        });
+    });
+</script>
+{% endblock %}

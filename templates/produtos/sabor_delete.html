@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block title %}Excluir {{ sabor.nome }} - Sorveteria{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-danger text-white">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h4 class="mb-0">Excluir Sabor</h4>
+                        <a href="{% url 'produtos:lista_sabores' %}" class="btn btn-light btn-sm">← Voltar</a>
+                    </div>
+                </div>
+                <div class="card-body text-center">
+                    <div class="alert alert-warning" role="alert">
+                        <h5 class="alert-heading">⚠️ Atenção!</h5>
+                        <p>Você está prestes a excluir o sabor:</p>
+                        <h4 class="text-danger">"{{ sabor.nome }}"</h4>
+                        
+                        {% if sabor.cor %}
+                        <div class="my-3">
+                            <span class="badge color-badge-delete" data-color="{{ sabor.cor }}">
+                                Cor: {{ sabor.cor }}
+                            </span>
+                        </div>
+                        {% endif %}
+                        
+                        <hr>
+                        <p class="mb-0"><strong>Esta ação não pode ser desfeita!</strong></p>
+                    </div>
+
+                    <!-- Informações do sabor -->
+                    <div class="card mb-4">
+                        <div class="card-body text-start">
+                            <p><strong>Descrição:</strong> {{ sabor.descricao|default:"Sem descrição" }}</p>
+                            <p><strong>Data de Criação:</strong> {{ sabor.data_criacao|date:"d/m/Y" }}</p>
+                            {% if sabor.data_atualizacao %}
+                            <p><strong>Última Atualização:</strong> {{ sabor.data_atualizacao|date:"d/m/Y" }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                            <a href="{% url 'produtos:lista_sabores' %}" class="btn btn-secondary me-md-2">Cancelar</a>
+                            <button type="submit" class="btn btn-danger">
+                                🗑️ Confirmar Exclusão
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .color-badge-delete {
+        color: white !important;
+        padding: 0.5em 1em !important;
+        font-size: 1.1em !important;
+        min-width: 80px !important;
+        display: inline-block !important;
+        border-radius: 50rem !important;
+    }
+</style>
+
+<script>
+    // Aplica a cor via JavaScript
+    document.addEventListener('DOMContentLoaded', function() {
+        const deleteBadge = document.querySelector('.color-badge-delete');
+        if (deleteBadge) {
+            const color = deleteBadge.getAttribute('data-color');
+            if (color) {
+                deleteBadge.style.backgroundColor = color;
+            }
+        }
+    });
+</script>
+{% endblock %}

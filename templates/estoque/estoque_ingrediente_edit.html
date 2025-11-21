@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block title %}Ajustar Estoque - {{ ingrediente.nome }} - Sorveteria{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-warning text-white">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h4 class="mb-0">Ajustar Estoque - {{ ingrediente.nome }}</h4>
+                        <a href="{% url 'estoque:lista_estoque_ingrediente' %}" class="btn btn-light btn-sm">← Voltar</a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <!-- Informações do Ingrediente -->
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <strong>Descrição:</strong> {{ ingrediente.descricao|default:"Sem descrição" }}<br>
+                                    <strong>Tipo:</strong> {{ ingrediente.tipo.nome }}
+                                </div>
+                                <div class="col-md-6">
+                                    <strong>Estoque Atual:</strong><br>
+                                    <span class="badge 
+                                        {% if estoque_ingrediente.quantidade <= 0 %}bg-danger
+                                        {% elif estoque_ingrediente.quantidade <= estoque_ingrediente.minimo %}bg-warning
+                                        {% else %}bg-success{% endif %} fs-6">
+                                        {{ estoque_ingrediente.quantidade }}
+                                    </span><br>
+                                    <strong>Estoque Mínimo:</strong><br>
+                                    <span class="badge bg-secondary">
+                                        {{ estoque_ingrediente.minimo }}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        {% if form.non_field_errors %}
+                        <div class="alert alert-danger">
+                            {% for error in form.non_field_errors %}
+                                {{ error }}
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+
+                        <div class="mb-3">
+                            <label for="{{ form.quantidade.id_for_label }}" class="form-label">
+                                Novo Estoque Atual *
+                            </label>
+                            {{ form.quantidade }}
+                            {% if form.quantidade.help_text %}
+                            <div class="form-text">{{ form.quantidade.help_text }}</div>
+                            {% endif %}
+                            {% if form.quantidade.errors %}
+                            <div class="text-danger small">{{ form.quantidade.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="{{ form.minimo.id_for_label }}" class="form-label">
+                                Estoque Mínimo *
+                            </label>
+                            {{ form.minimo }}
+                            {% if form.minimo.help_text %}
+                            <div class="form-text">{{ form.minimo.help_text }}</div>
+                            {% endif %}
+                            {% if form.minimo.errors %}
+                            <div class="text-danger small">{{ form.minimo.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="{{ form.motivo.id_for_label }}" class="form-label">
+                                Motivo do Ajuste
+                            </label>
+                            {{ form.motivo }}
+                            {% if form.motivo.help_text %}
+                            <div class="form-text">{{ form.motivo.help_text }}</div>
+                            {% endif %}
+                            {% if form.motivo.errors %}
+                            <div class="text-danger small">{{ form.motivo.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                            <a href="{% url 'estoque:lista_estoque_ingrediente' %}" class="btn btn-secondary me-md-2">Cancelar</a>
+                            <button type="submit" class="btn btn-warning">Atualizar Estoque</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

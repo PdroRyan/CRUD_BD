@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}Excluir {{ tipo.nome }} - Sorveteria{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-danger text-white">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h4 class="mb-0">Excluir Tipo</h4>
+                        <a href="{% url 'produtos:lista_tipos' %}" class="btn btn-light btn-sm">← Voltar</a>
+                    </div>
+                </div>
+                <div class="card-body text-center">
+                    <div class="alert alert-warning" role="alert">
+                        <h5 class="alert-heading">⚠️ Atenção!</h5>
+                        <p>Você está prestes a excluir o tipo:</p>
+                        <h4 class="text-danger">"{{ tipo.nome }}"</h4>
+                        
+                        <hr>
+                        <p class="mb-0"><strong>Esta ação não pode ser desfeita!</strong></p>
+                        
+                        {% if tipo.picole_set.exists %}
+                        <div class="alert alert-danger mt-3">
+                            <strong>⚠️ Aviso Importante!</strong><br>
+                            Este tipo está sendo usado por {{ tipo.picole_set.count }} picolé(s). 
+                            Excluí-lo pode afetar esses produtos.
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Informações do tipo -->
+                    <div class="card mb-4">
+                        <div class="card-body text-start">
+                            <p><strong>Descrição:</strong> {{ tipo.descricao|default:"Sem descrição" }}</p>
+                            <p><strong>Data de Criação:</strong> {{ tipo.data_criacao|date:"d/m/Y" }}</p>
+                            {% if tipo.data_atualizacao %}
+                            <p><strong>Última Atualização:</strong> {{ tipo.data_atualizacao|date:"d/m/Y" }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                            <a href="{% url 'produtos:lista_tipos' %}" class="btn btn-secondary me-md-2">Cancelar</a>
+                            <button type="submit" class="btn btn-danger">
+                                🗑️ Confirmar Exclusão
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

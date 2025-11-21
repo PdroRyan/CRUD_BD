@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+
+{% block title %}Estoque de Ingredientes - Sorveteria{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Estoque de Ingredientes</h1>
+        <a href="{% url 'ingredientes:lista_ingrediente' %}" class="btn btn-outline-primary">
+            📦 Gerenciar Ingredientes
+        </a>
+    </div>
+
+    <!-- Filtros -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <form method="get" class="row g-3">
+                <div class="col-md-4">
+                    <input type="text" name="search" class="form-control" placeholder="Buscar ingrediente..." value="{{ request.GET.search }}">
+                </div>
+                <div class="col-md-3">
+                    <select name="estoque" class="form-select">
+                        <option value="">Todos</option>
+                        <option value="critico" {% if request.GET.estoque == 'critico' %}selected{% endif %}>Estoque Crítico</option>
+                        <option value="baixo" {% if request.GET.estoque == 'baixo' %}selected{% endif %}>Abaixo do Mínimo</option>
+                        <option value="normal" {% if request.GET.estoque == 'normal' %}selected{% endif %}>Estoque Normal</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-primary w-100">Filtrar</button>
+                </div>
+                <div class="col-md-2">
+                    <a href="{% url 'estoque:lista_estoque_ingrediente' %}" class="btn btn-outline-secondary w-100">Limpar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Cards de Resumo -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card text-white bg-primary">
+                <div class="card-body text-center">
+                    <h4>{{ total_ingredientes }}</h4>
+                    <p class="mb-0">Total de Ingredientes</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-success">
+                <div class="card-body text-center">
+                    <h4>{{ estoque_normal }}</h4>
+                    <p class="mb-0">Estoque Normal</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-warning">
+                <div class="card-body text-center">
+                    <h4>{{ abaixo_minimo }}</h4>
+                    <p class="mb-0">Abaixo do Mínimo</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-danger">
+                <div class="card-body text-center">
+                    <h4>{{ estoque_critico }}</h4>
+                    <p class="mb-0">Estoque Crítico</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabela de Estoque -->
+    <div class="card">
+        <div class="card-body">
+            {% if estoques_ingrediente %}
+            <div class="table-responsive">
+                <table class="table table-striped table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Ingrediente</th>
+                            <th>Tipo</th>
+                            <th>Descrição</th>
+                            <th>Estoque Atual</th>
+                            <th>Estoque Mínimo</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for estoque in estoques_ingrediente %}
+                        <tr>
+                            <td>
+                                <strong>{{ estoque.ingrediente.nome }}</strong>
+                            </td>
+                            <td>{{ estoque.ingrediente.tipo.nome }}</td>
+                            <td>{{ estoque.ingrediente.descricao|default:"-"|truncatewords:5 }}</td>
+                            <td>
+                                <span class="badge 
+                                    {% if estoque.quantidade <= 0 %}bg-danger
+                                    {% elif estoque.quantidade <= estoque.minimo %}bg-warning
+                                    {% else %}bg-success{% endif %}">
+                                    {{ estoque.quantidade }}
+                                </span>
+                            </td>
+                            <td>
+                                <span class="badge bg-secondary">
+                                    {{ estoque.minimo }}
+                                </span>
+                            </td>
+                            <td>
+                                {% if estoque.quantidade <= 0 %}
+                                <span class="badge bg-danger">Sem Estoque</span>
+                                {% elif estoque.quantidade <= estoque.minimo %}
+                                <span class="badge bg-warning">Abaixo do Mínimo</span>
+                                {% else %}
+                                <span class="badge bg-success">Normal</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <a href="{% url 'estoque:editar_estoque_ingrediente' estoque.id %}" class="btn btn-warning btn-sm">
+                                    ✏️ Ajustar Estoque
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            {% else %}
+            <div class="text-center py-5">
+                <h4 class="text-muted">Nenhum ingrediente em estoque encontrado</h4>
+                <p class="text-muted">Cadastre ingredientes primeiro para gerenciar o estoque.</p>
+                <a href="{% url 'ingredientes:criar_ingrediente' %}" class="btn btn-success">Cadastrar Primeiro Ingrediente</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

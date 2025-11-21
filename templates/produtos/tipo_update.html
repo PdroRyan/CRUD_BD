@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}Editar {{ tipo.nome }} - Sorveteria{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-warning text-white">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h4 class="mb-0">Editar Tipo</h4>
+                        <a href="{% url 'produtos:lista_tipos' %}" class="btn btn-light btn-sm">← Voltar</a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        {% if form.non_field_errors %}
+                        <div class="alert alert-danger">
+                            {% for error in form.non_field_errors %}
+                                {{ error }}
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+
+                        <div class="row">
+                            <div class="col-md-12 mb-3">
+                                <label for="{{ form.nome.id_for_label }}" class="form-label">
+                                    Nome do Tipo *
+                                </label>
+                                <input type="text" name="{{ form.nome.name }}" id="{{ form.nome.id_for_label }}" 
+                                       class="form-control" value="{{ form.nome.value|default:'' }}" required>
+                                {% if form.nome.errors %}
+                                <div class="text-danger small">{{ form.nome.errors }}</div>
+                                {% endif %}
+                            </div>
+
+                            <div class="col-md-12 mb-3">
+                                <label for="{{ form.descricao.id_for_label }}" class="form-label">
+                                    Descrição
+                                </label>
+                                <textarea name="{{ form.descricao.name }}" id="{{ form.descricao.id_for_label }}" 
+                                          class="form-control" rows="3">{{ form.descricao.value|default:'' }}</textarea>
+                                {% if form.descricao.help_text %}
+                                <div class="form-text">{{ form.descricao.help_text }}</div>
+                                {% endif %}
+                                {% if form.descricao.errors %}
+                                <div class="text-danger small">{{ form.descricao.errors }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                            <a href="{% url 'produtos:lista_tipos' %}" class="btn btn-secondary me-md-2">Cancelar</a>
+                            <button type="submit" class="btn btn-warning">Atualizar Tipo</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Sorveteria{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="text-center mb-4">Sistema de Gestão da Sorveteria</h1>
+    <p class="text-center text-muted mb-5">
+        Gerencie ingredientes, picolés e estoques de forma rápida e organizada.
+    </p>
+
+    <div class="row g-4">
+        <!-- Picolés -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow text-center p-3">
+                <h4 class="mb-3">Picolés</h4>
+                <a href="{% url 'produtos:criar_picole' %}" class="btn btn-success w-100">Cadastrar</a>
+                <a href="{% url 'produtos:lista_picole' %}" class="btn btn-primary w-100 mt-2">Listar</a>
+            </div>
+        </div>
+
+        <!-- Sabores -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow text-center p-3">
+                <h4 class="mb-3">Sabores</h4>
+                <a href="{% url 'produtos:criar_sabor' %}" class="btn btn-success w-100">Cadastrar</a>
+                <a href="{% url 'produtos:lista_sabores' %}" class="btn btn-primary w-100 mt-2">Listar</a>
+            </div>
+        </div>
+
+        <!-- Tipos -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow text-center p-3">
+                <h4 class="mb-3">Tipos</h4>
+                <a href="{% url 'produtos:criar_tipo' %}" class="btn btn-success w-100">Cadastrar</a>
+                <a href="{% url 'produtos:lista_tipos' %}" class="btn btn-primary w-100 mt-2">Listar</a>
+            </div>
+        </div>
+
+        <!-- Ingredientes -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow text-center p-3">
+                <h4 class="mb-3">Ingredientes</h4>
+                <a href="{% url 'ingredientes:criar_ingrediente' %}" class="btn btn-success w-100">Cadastrar</a>
+                <a href="{% url 'ingredientes:lista_ingrediente' %}" class="btn btn-primary w-100 mt-2">Listar</a>
+            </div>
+        </div>
+
+        <!-- Estoque Picolés -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow text-center p-3">
+                <h4 class="mb-3">Estoque de Picolés</h4>
+                <a href="{% url 'estoque:lista_estoque_picole' %}" class="btn btn-info w-100">Visualizar Estoque</a>
+            </div>
+        </div>
+
+        <!-- Estoque Ingredientes -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow text-center p-3">
+                <h4 class="mb-3">Estoque de Ingredientes</h4>
+                <a href="{% url 'estoque:lista_estoque_ingrediente' %}" class="btn btn-info w-100">Visualizar Estoque</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

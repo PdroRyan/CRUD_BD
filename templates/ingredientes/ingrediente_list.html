@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block title %}Lista de Ingredientes - Sorveteria{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Lista de Ingredientes</h1>
+        <a href="{% url 'ingredientes:criar_ingrediente' %}" class="btn btn-success">
+            + Novo Ingrediente
+        </a>
+    </div>
+
+    <!-- Filtros -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <form method="get" class="row g-3">
+                <div class="col-md-6">
+                    <input type="text" name="search" class="form-control" placeholder="Buscar ingrediente..." value="{{ request.GET.search }}">
+                </div>
+                <div class="col-md-4">
+                    <button type="submit" class="btn btn-primary w-100">Filtrar</button>
+                </div>
+                <div class="col-md-2">
+                    <a href="{% url 'ingredientes:lista_ingrediente' %}" class="btn btn-outline-secondary w-100">Limpar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Tabela de Ingredientes -->
+    <div class="card">
+        <div class="card-body">
+            {% if ingredientes %}
+            <div class="table-responsive">
+                <table class="table table-striped table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Nome</th>
+                            <th>Descrição</th>
+                            <th>Unidade de Medida</th>
+                            <th>Estoque Atual</th>
+                            <th>Data de Criação</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for ingrediente in ingredientes %}
+                        <tr>
+                            <td>
+                                <strong>{{ ingrediente.nome }}</strong>
+                            </td>
+                            <td>{{ ingrediente.descricao|default:"-"|truncatewords:10 }}</td>
+                            <td>
+                                <span class="badge bg-info">{{ ingrediente.unidade_medida }}</span>
+                            </td>
+                            <td>
+                                <span class="badge {% if ingrediente.estoque_atual > 50 %}bg-success{% elif ingrediente.estoque_atual > 10 %}bg-warning{% else %}bg-danger{% endif %}">
+                                    {{ ingrediente.estoque_atual }} {{ ingrediente.unidade_medida }}
+                                </span>
+                            </td>
+                            <td>{{ ingrediente.data_criacao|date:"d/m/Y" }}</td>
+                            <td>
+                                <div class="btn-group btn-group-sm">
+                                    <a href="{% url 'ingredientes:editar_ingrediente' ingrediente.id %}" class="btn btn-warning" title="Editar">
+                                        ✏️ Editar
+                                    </a>
+                                    <a href="{% url 'ingredientes:deletar_ingrediente' ingrediente.id %}" class="btn btn-danger" title="Excluir">
+                                        🗑️ Excluir
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            {% else %}
+            <div class="text-center py-5">
+                <h4 class="text-muted">Nenhum ingrediente encontrado</h4>
+                <p class="text-muted">Comece cadastrando seu primeiro ingrediente!</p>
+                <a href="{% url 'ingredientes:criar_ingrediente' %}" class="btn btn-success">Cadastrar Primeiro Ingrediente</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
